@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gnadenglanz – Reinigung, Malerarbeiten & Umzüge</title>
+<meta name="description" content="Gnadenglanz – Professionelle Reinigung, Malerarbeiten und Umzüge in Berlin, Potsdam und Brandenburg. Jetzt Angebot anfordern!">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;
+  --white:#f5f5f0;
+  --yellow:#f0c419;
+  --yellow-dark:#c49d0e;
+  --gray:#1a1a1a;
+  --gray-mid:#2e2e2e;
+  --text-muted:#888;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);overflow-x:hidden}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;border-bottom:1px solid #222;position:sticky;top:0;background:rgba(10,10,10,0.96);backdrop-filter:blur(8px);z-index:100}
+.logo-svg{display:flex;align-items:center}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.lang-toggle{display:flex;gap:0.5rem}
+.lang-btn{background:none;border:1px solid #333;color:var(--text-muted);padding:0.3rem 0.7rem;cursor:pointer;font-family:var(--font-body);font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;border-radius:2px}
+.lang-btn.active{background:var(--yellow);border-color:var(--yellow);color:var(--black);font-weight:500}
+.cta-nav{background:var(--yellow);color:var(--black);border:none;padding:0.6rem 1.5rem;font-family:var(--font-body);font-weight:500;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;border-radius:2px}
+.cta-nav:hover{background:var(--yellow-dark)}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;align-items:center;padding:6rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px),repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px)}
+.hero-accent{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(240,196,25,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.hero-badge{display:inline-block;background:var(--yellow);color:var(--black);font-size:0.7rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;padding:0.4rem 1rem;margin-bottom:2rem;border-radius:2px}
+.hero-title{font-family:var(--font-display);font-size:clamp(4rem,8vw,7rem);line-height:0.95;letter-spacing:2px;margin-bottom:2rem}
+.hero-title .accent{color:var(--yellow);display:block}
+.hero-subtitle{font-size:1.1rem;color:var(--text-muted);line-height:1.7;max-width:500px;margin-bottom:3rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--yellow);color:var(--black);border:none;padding:1rem 2.5rem;font-family:var(--font-body);font-weight:500;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-radius:2px}
+.btn-primary:hover{background:var(--yellow-dark);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);border:1px solid #444;padding:1rem 2.5rem;font-family:var(--font-body);font-weight:400;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-radius:2px}
+.btn-secondary:hover{border-color:var(--white);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:4rem;margin-top:5rem;padding-top:3rem;border-top:1px solid #222}
+.stat-num{font-family:var(--font-display);font-size:2.8rem;color:var(--yellow);line-height:1}
+.stat-label{font-size:0.75rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:0.25rem}
+
+/* SERVICES */
+.services{padding:8rem 4rem;background:var(--gray)}
+.section-label{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--yellow);margin-bottom:1rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);letter-spacing:2px;margin-bottom:1rem}
+.section-sub{color:var(--text-muted);font-size:0.95rem;max-width:500px;line-height:1.7;margin-bottom:4rem;font-weight:300}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px}
+.service-card{background:var(--gray-mid);padding:2.5rem;transition:background 0.3s;cursor:default;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--yellow);transition:height 0.4s}
+.service-card:hover{background:#2a2a2a}
+.service-card:hover::before{height:100%}
+.service-icon{font-size:2rem;margin-bottom:1.5rem}
+.service-name{font-family:var(--font-display);font-size:1.8rem;letter-spacing:1px;margin-bottom:0.75rem}
+.service-desc{color:var(--text-muted);font-size:0.9rem;line-height:1.7;font-weight:300}
+.service-list{list-style:none;margin-top:1.2rem}
+.service-list li{font-size:0.85rem;color:#666;padding:0.3rem 0;padding-left:1rem;position:relative}
+.service-list li::before{content:'—';position:absolute;left:0;color:var(--yellow)}
+
+/* PROCESS */
+.process{padding:8rem 4rem;background:var(--black)}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:4rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:2rem;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#333,#333,#333,transparent)}
+.step{padding:0 2rem 0 0;position:relative}
+.step-dot{width:12px;height:12px;background:var(--yellow);border-radius:50%;margin-bottom:1.5rem;position:relative;z-index:1}
+.step-num{font-family:var(--font-display);font-size:4rem;color:#1c1c1c;line-height:1;margin-bottom:1rem}
+.step-title{font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;margin-bottom:0.5rem}
+.step-desc{color:var(--text-muted);font-size:0.85rem;line-height:1.6;font-weight:300}
+
+/* AREAS */
+.areas{padding:8rem 4rem;background:var(--gray)}
+.areas-list{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:3rem}
+.area-tag{background:var(--gray-mid);border:1px solid #333;padding:0.6rem 1.4rem;font-size:0.85rem;letter-spacing:1px;color:var(--text-muted);transition:all 0.2s;border-radius:2px;cursor:default}
+.area-tag:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* CONTACT */
+.contact{padding:8rem 4rem;background:var(--black)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:4rem}
+.contact-info h3{font-family:var(--font-display);font-size:2rem;letter-spacing:1px;margin-bottom:1.5rem}
+.contact-info p{color:var(--text-muted);line-height:1.7;margin-bottom:2rem;font-size:0.95rem;font-weight:300}
+.contact-details{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:40px;height:40px;background:var(--gray);border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border-radius:2px}
+.contact-text span{display:block;font-size:0.7rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.2rem}
+.contact-text p{font-size:0.9rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--gray);border:1px solid #333;color:var(--white);padding:0.9rem 1rem;font-family:var(--font-body);font-size:0.9rem;transition:border-color 0.2s;border-radius:2px;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--yellow)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group select option{background:var(--gray)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{width:100%;background:var(--yellow);color:var(--black);border:none;padding:1.1rem;font-family:var(--font-body);font-weight:500;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;border-radius:2px}
+.submit-btn:hover{background:var(--yellow-dark)}
+
+/* FOOTER */
+footer{padding:3rem 4rem;border-top:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{text-decoration:none;color:var(--text-muted);font-size:0.8rem;letter-spacing:1px;text-transform:uppercase}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{color:var(--text-muted);font-size:0.75rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:4rem 1.5rem;min-height:auto}
+  .hero-stats{gap:2rem}
+  .services,.process,.areas,.contact{padding:5rem 1.5rem}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;text-align:center}
+}
+
+/* LANGUAGE TOGGLE */
+[data-de]{display:block}
+[data-en]{display:none}
+body.en [data-de]{display:none}
+body.en [data-en]{display:block}
+span[data-de],span[data-en]{display:inline}
+body.en span[data-de]{display:none}
+body.en span[data-en]{display:inline}
+li[data-de],li[data-en]{display:list-item}
+body.en li[data-de]{display:none}
+body.en li[data-en]{display:list-item}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <svg width="220" height="52" viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="4" width="44" height="44" rx="6" fill="#f0c419"/>
+    <path d="M5 26 C5 15 12 6 24 6 C30 6 35 9 38 14 L32.5 17 C31 13.5 28 11.5 24 11.5 C18 11.5 13 17 13 26 C13 35 18 40.5 24 40.5 C28.5 40.5 32 38 33.5 33.5 L24 33.5 L24 27.5 L40 27.5 L40 35 C37.5 42 31.5 46 24 46 C12 46 5 37 5 26 Z" fill="#0a0a0a"/>
+    <text x="54" y="22" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#f5f5f0" letter-spacing="2">GNADEN</text>
+    <rect x="54" y="27" width="162" height="0.8" fill="#f0c419" opacity="0.5"/>
+    <text x="56" y="44" font-family="'Bebas Neue',sans-serif" font-size="17" fill="#f0c419" letter-spacing="7">GLANZ</text>
+  </svg>
+
+  <div class="nav-links">
+    <a href="#services"><span data-de>Leistungen</span><span data-en>Services</span></a>
+    <a href="#process"><span data-de>Ablauf</span><span data-en>Process</span></a>
+    <a href="#areas"><span data-de>Gebiete</span><span data-en>Areas</span></a>
+    <a href="#contact"><span data-de>Kontakt</span><span data-en>Contact</span></a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="cta-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <span data-de>Angebot Anfragen</span><span data-en>Get a Quote</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Berlin · Brandenburg · Potsdam</div>
+    <h1 class="hero-title">
+      <span data-de>Ihr Zuhause.<br><span class="accent">Perfekt.</span><br>Jeden Tag.</span>
+      <span data-en>Your Home.<br><span class="accent">Perfect.</span><br>Every Day.</span>
+    </h1>
+    <p class="hero-subtitle">
+      <span data-de>Reinigung, Malerarbeiten und professionelle Umzüge — alles aus einer Hand. Zuverlässig, gründlich, pünktlich.</span>
+      <span data-en>Cleaning, painting, and professional relocations — everything from one provider. Reliable, thorough, punctual.</span>
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <span data-de>Jetzt Anfragen</span><span data-en>Request Now</span>
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+        <span data-de>Leistungen Entdecken</span><span data-en>Discover Services</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label"><span data-de>Kunden</span><span data-en>Clients</span></div>
+      </div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label"><span data-de>Jahre Erfahrung</span><span data-en>Years Experience</span></div>
+      </div>
+      <div>
+        <div class="stat-num">99%</div>
+        <div class="stat-label"><span data-de>Zufriedenheit</span><span data-en>Satisfaction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label"><span data-de>Was wir bieten</span><span data-en>What we offer</span></div>
+  <h2 class="section-title"><span data-de>Unsere Leistungen</span><span data-en>Our Services</span></h2>
+  <p class="section-sub">
+    <span data-de>Drei Kernleistungen — kompromisslos professionell ausgeführt.</span>
+    <span data-en>Three core services — executed without compromise.</span>
+  </p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <div class="service-name"><span data-de>Reinigung</span><span data-en>Cleaning</span></div>
+      <p class="service-desc">
+        <span data-de>Gründliche Reinigung für Privat und Gewerbe. Regelmäßig oder einmalig — wir sorgen für strahlende Sauberkeit.</span>
+        <span data-en>Thorough cleaning for homes and businesses. Regular or one-time — we ensure spotless cleanliness.</span>
+      </p>
+      <ul class="service-list">
+        <li data-de>Unterhaltsreinigung</li><li data-en>Regular maintenance cleaning</li>
+        <li data-de>Endreinigung / Übergabe</li><li data-en>End-of-tenancy / handover</li>
+        <li data-de>Fensterreinigung</li><li data-en>Window cleaning</li>
+        <li data-de>Büro &amp; Gewerbeflächen</li><li data-en>Office &amp; commercial spaces</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖌️</div>
+      <div class="service-name"><span data-de>Malerarbeiten</span><span data-en>Painting</span></div>
+      <p class="service-desc">
+        <span data-de>Professionelle Malerarbeiten innen und außen. Sauber, schnell und mit hochwertigen Materialien.</span>
+        <span data-en>Professional painting indoors and outdoors. Clean, fast, and with quality materials.</span>
+      </p>
+      <ul class="service-list">
+        <li data-de>Innenraumgestaltung</li><li data-en>Interior decoration</li>
+        <li data-de>Fassadenarbeiten</li><li data-en>Facade painting</li>
+        <li data-de>Tapezierarbeiten</li><li data-en>Wallpapering</li>
+        <li data-de>Renovierungsanstriche</li><li data-en>Renovation coatings</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚛</div>
+      <div class="service-name"><span data-de>Umzüge</span><span data-en>Removals</span></div>
+      <p class="service-desc">
+        <span data-de>Stressfreier Umzug mit unserem erfahrenen Team. Vom Einpacken bis zum Aufstellen — alles inklusive.</span>
+        <span data-en>Stress-free relocation with our experienced team. From packing to assembly — everything included.</span>
+      </p>
+      <ul class="service-list">
+        <li data-de>Privatumzüge</li><li data-en>Residential moves</li>
+        <li data-de>Firmenumzüge</li><li data-en>Commercial relocations</li>
+        <li data-de>Verpackungsservice</li><li data-en>Packing service</li>
+        <li data-de>Möbelmontage &amp; Demontage</li><li data-en>Furniture assembly &amp; disassembly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label"><span data-de>So funktioniert's</span><span data-en>How it works</span></div>
+  <h2 class="section-title"><span data-de>Unser Ablauf</span><span data-en>Our Process</span></h2>
+  <p class="section-sub">
+    <span data-de>Einfach, transparent und stressfrei — von der Anfrage bis zur Fertigstellung.</span>
+    <span data-en>Simple, transparent and stress-free — from inquiry to completion.</span>
+  </p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">01</div>
+      <div class="step-title"><span data-de>Anfrage</span><span data-en>Inquiry</span></div>
+      <p class="step-desc"><span data-de>Kontaktieren Sie uns online, per Telefon oder E-Mail mit Ihren Anforderungen.</span><span data-en>Contact us online, by phone or email with your requirements.</span></p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">02</div>
+      <div class="step-title"><span data-de>Besichtigung</span><span data-en>Assessment</span></div>
+      <p class="step-desc"><span data-de>Wir besichtigen das Objekt kostenlos und erstellen ein individuelles Angebot.</span><span data-en>We assess the property for free and create a tailored quote.</span></p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">03</div>
+      <div class="step-title"><span data-de>Ausführung</span><span data-en>Execution</span></div>
+      <p class="step-desc"><span data-de>Unser Team arbeitet professionell und pünktlich zum vereinbarten Termin.</span><span data-en>Our team works professionally and on time at the agreed date.</span></p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <div class="step-num">04</div>
+      <div class="step-title"><span data-de>Abnahme</span><span data-en>Handover</span></div>
+      <p class="step-desc"><span data-de>Gemeinsame Abnahme — erst wenn Sie zufrieden sind, ist unser Job erledigt.</span><span data-en>Joint handover — our job is done only when you're satisfied.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" id="areas">
+  <div class="section-label"><span data-de>Servicegebiet</span><span data-en>Service area</span></div>
+  <h2 class="section-title"><span data-de>Unsere Einsatzgebiete</span><span data-en>Our Coverage Areas</span></h2>
+  <p class="section-sub">
+    <span data-de>Wir sind in Berlin, Potsdam und dem Umland für Sie im Einsatz.</span>
+    <span data-en>We operate across Berlin, Potsdam, and the surrounding region.</span>
+  </p>
+  <div class="areas-list">
+    <span class="area-tag">Berlin Mitte</span>
+    <span class="area-tag">Berlin Prenzlauer Berg</span>
+    <span class="area-tag">Berlin Friedrichshain</span>
+    <span class="area-tag">Berlin Charlottenburg</span>
+    <span class="area-tag">Berlin Tempelhof</span>
+    <span class="area-tag">Berlin Steglitz</span>
+    <span class="area-tag">Potsdam</span>
+    <span class="area-tag">Potsdam-Mittelmark</span>
+    <span class="area-tag">Brandenburg an der Havel</span>
+    <span class="area-tag">Teltow</span>
+    <span class="area-tag">Kleinmachnow</span>
+    <span class="area-tag">Stahnsdorf</span>
+    <span class="area-tag">Werder (Havel)</span>
+    <span class="area-tag">Oranienburg</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label"><span data-de>Kontakt</span><span data-en>Contact</span></div>
+  <h2 class="section-title"><span data-de>Angebot Anfordern</span><span data-en>Request a Quote</span></h2>
+  <p class="section-sub">
+    <span data-de>Kostenlose Beratung und unverbindliches Angebot innerhalb von 24 Stunden.</span>
+    <span data-en>Free consultation and non-binding quote within 24 hours.</span>
+  </p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3><span data-de>Sprechen Sie uns an.</span><span data-en>Get in touch.</span></h3>
+      <p>
+        <span data-de>Wir freuen uns auf Ihre Anfrage und melden uns schnellstmöglich bei Ihnen. Keine Wartezeiten, keine Verpflichtungen.</span>
+        <span data-en>We look forward to your inquiry and will get back to you as soon as possible. No waiting, no obligations.</span>
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <span><span data-de>Telefon</span><span data-en>Phone</span></span>
+            <p>0162 2812989</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <span>E-Mail</span>
+            <p>gnadenglanz@outlook.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-text">
+            <span><span data-de>Öffnungszeiten</span><span data-en>Hours</span></span>
+            <p><span data-de>Mo–Fr 7:00–19:00 Uhr</span><span data-en>Mon–Fri 7:00am–7:00pm</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><span data-de>Vorname</span><span data-en>First name</span></label>
+          <input type="text" placeholder="Max">
+        </div>
+        <div class="form-group">
+          <label><span data-de>Nachname</span><span data-en>Last name</span></label>
+          <input type="text" placeholder="Mustermann">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" placeholder="max@beispiel.de">
+      </div>
+      <div class="form-group">
+        <label><span data-de>Telefon</span><span data-en>Phone</span></label>
+        <input type="tel" placeholder="+49 ...">
+      </div>
+      <div class="form-group">
+        <label><span data-de>Leistung</span><span data-en>Service</span></label>
+        <select>
+          <option value="" disabled selected>Bitte wählen / Please select</option>
+          <option value="cleaning">Reinigung / Cleaning</option>
+          <option value="painting">Malerarbeiten / Painting</option>
+          <option value="moving">Umzug / Removal</option>
+          <option value="all">Kombination / All services</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><span data-de>Nachricht</span><span data-en>Message</span></label>
+        <textarea placeholder="..."></textarea>
+      </div>
+      <button class="submit-btn">
+        <span data-de>Anfrage Absenden</span><span data-en>Send Inquiry</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg width="160" height="40" viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="4" width="44" height="44" rx="6" fill="#f0c419"/>
+    <path d="M5 26 C5 15 12 6 24 6 C30 6 35 9 38 14 L32.5 17 C31 13.5 28 11.5 24 11.5 C18 11.5 13 17 13 26 C13 35 18 40.5 24 40.5 C28.5 40.5 32 38 33.5 33.5 L24 33.5 L24 27.5 L40 27.5 L40 35 C37.5 42 31.5 46 24 46 C12 46 5 37 5 26 Z" fill="#0a0a0a"/>
+    <text x="54" y="22" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#f5f5f0" letter-spacing="2">GNADEN</text>
+    <rect x="54" y="27" width="162" height="0.8" fill="#f0c419" opacity="0.5"/>
+    <text x="56" y="44" font-family="'Bebas Neue',sans-serif" font-size="17" fill="#f0c419" letter-spacing="7">GLANZ</text>
+  </svg>
+  <div class="footer-links">
+    <a href="#"><span data-de>Impressum</span><span data-en>Imprint</span></a>
+    <a href="#"><span data-de>Datenschutz</span><span data-en>Privacy</span></a>
+    <a href="#"><span data-de>AGB</span><span data-en>T&amp;C</span></a>
+  </div>
+  <p class="footer-copy">© 2026 Gnadenglanz. <span data-de>Alle Rechte vorbehalten.</span><span data-en>All rights reserved.</span></p>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.body.classList.toggle('en', lang === 'en');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    if (b.textContent === lang.toUpperCase()) b.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>
